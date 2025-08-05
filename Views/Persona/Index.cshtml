@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Persona>
+
+@{
+    ViewData["Title"] = "Listado de Personas";
+}
+
+<div class="container-fluid">
+    <div class="content-wrapper">
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-12">
+                        <h1 class="text-center text-primary">
+                            Listado de personas
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card">
+                    <div class="card-header text-center text-bold">
+                        Registro de nuevas personas
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary">
+                            <a asp--controller="Persona" asp-action="Crear" class="nav-link text-black">
+                                <i class="fas fa-plus-circle" style="color: black;font-size:20px"></i>
+                                Agregar persona
+                            </a>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="dtPersonas" class="table table-striped table-info table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.Id)</th>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.FirstName)</th>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.LastName)</th>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.Email)</th>
+                                <th class="text-center">@Html.DisplayNameFor(model => model.Age)</th>
+                                <th>Options</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var persona in Model)
+                            {
+                                <tr>
+                                    <td class="text-center">@persona.Id</td>
+                                    <td class="text-center">@persona.FirstName</td>
+                                    <td class="text-center">@persona.LastName</td>
+                                    <td class="text-center">@persona.PhoneNumber</td>
+                                    <td class="text-center">@persona.Email</td>
+                                    <td class="text-center">@persona.Age</td>
+                                    <td class="text-center">
+                                        <a asp-controller="Persona" asp-action="Editar" asp-route-id="@persona.Id" class="btn btn-warning">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </a>
+                                        <a asp-controller="Persona" asp-action="Detalle" asp-route-id="@persona.Id" class="btn btn-success">
+                                            <i class="fas fa-info-circle"></i> Detalle
+                                        </a>
+                                        <a asp-controller="Persona" asp-action="Eliminar"  class="btn btn-danger" onclick="OnDelete(@persona.Id)">
+                                            <i class="fas fa-trash-alt"></i> Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <form>
+                        <input type="hidden" name="id" id="idPersona" />
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    //Cargar tabla de datos
+    window.onload = function () {
+        $(document).ready(function () {
+            $("dtPersonas").DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/Spanish.json"
+                },
+                "aLengthMenu": [
+                    [15, 50, 100, 200, -1],
+                    [15, 50, 100, 200, "Todos"]
+                ]
+            });
+        });
+    }
+</script>
+

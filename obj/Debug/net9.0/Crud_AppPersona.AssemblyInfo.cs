@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Crud_AppPersona")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ae49cf056ac6d044ded2b2ff34ce8e567a29b60")]
 [assembly: System.Reflection.AssemblyProductAttribute("Crud_AppPersona")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Crud_AppPersona")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
